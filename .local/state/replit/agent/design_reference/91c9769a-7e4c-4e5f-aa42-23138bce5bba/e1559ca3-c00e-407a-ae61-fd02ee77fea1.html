@@ -1,0 +1,1231 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Caffe - Premium Coffee Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    colors: {
+                        background: "var(--background)",
+                        foreground: "var(--foreground)",
+                        card: {
+                            DEFAULT: "var(--card)",
+                            foreground: "var(--card-foreground)",
+                        },
+                        primary: {
+                            DEFAULT: "var(--primary)",
+                            foreground: "var(--primary-foreground)",
+                        },
+                        secondary: {
+                            DEFAULT: "var(--secondary)",
+                            foreground: "var(--secondary-foreground)",
+                        },
+                        muted: {
+                            DEFAULT: "var(--muted)",
+                            foreground: "var(--muted-foreground)",
+                        },
+                        accent: {
+                            DEFAULT: "var(--accent)",
+                            foreground: "var(--accent-foreground)",
+                        },
+                        border: "var(--border)",
+                        input: "var(--input)",
+                        ring: "var(--ring)",
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        script: ['Dancing Script', 'cursive'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                        'typewriter': 'typewriter 4s steps(40) 1s forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        bounceGentle: {
+                            '0%, 20%, 50%, 80%, 100%': { transform: 'translateY(0)' },
+                            '40%': { transform: 'translateY(-10px)' },
+                            '60%': { transform: 'translateY(-5px)' },
+                        },
+                        typewriter: {
+                            '0%': { width: '0' },
+                            '100%': { width: '100%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                    },
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --background: hsl(30 40% 98%);
+            --foreground: hsl(30 25% 15%);
+            --card: hsl(30 30% 96%);
+            --card-foreground: hsl(30 25% 15%);
+            --primary: hsl(25 65% 28%);
+            --primary-foreground: hsl(30 40% 98%);
+            --secondary: hsl(30 35% 88%);
+            --secondary-foreground: hsl(30 25% 15%);
+            --muted: hsl(30 20% 90%);
+            --muted-foreground: hsl(30 15% 45%);
+            --accent: hsl(35 55% 65%);
+            --accent-foreground: hsl(30 25% 15%);
+            --border: hsl(30 25% 85%);
+            --input: hsl(30 25% 85%);
+            --ring: hsl(25 65% 28%);
+            --radius: 0.75rem;
+        }
+
+        [data-theme="dark"] {
+            --background: hsl(25 15% 10%);
+            --foreground: hsl(30 40% 95%);
+            --card: hsl(25 15% 12%);
+            --card-foreground: hsl(30 40% 95%);
+            --primary: hsl(35 55% 65%);
+            --primary-foreground: hsl(25 15% 10%);
+            --secondary: hsl(25 15% 18%);
+            --secondary-foreground: hsl(30 40% 95%);
+            --muted: hsl(25 15% 15%);
+            --muted-foreground: hsl(30 20% 60%);
+            --accent: hsl(25 65% 28%);
+            --accent-foreground: hsl(30 40% 95%);
+            --border: hsl(25 15% 20%);
+            --input: hsl(25 15% 20%);
+            --ring: hsl(35 55% 65%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid var(--accent);
+            animation: typewriter 4s steps(40) 1s forwards, blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: var(--accent); }
+            51%, 100% { border-color: transparent; }
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--muted);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground transition-colors duration-300 smooth-scroll" data-theme="light">
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [sticky header with theme toggle] -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-coffee text-2xl text-primary"></i>
+                    <span class="text-2xl font-serif font-bold text-primary">Krishna Caffe</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-foreground hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                    <a href="#menu" class="text-foreground hover:text-primary transition-colors duration-300 font-medium">Menu</a>
+                    <a href="#booking" class="text-foreground hover:text-primary transition-colors duration-300 font-medium">Book Table</a>
+                    <a href="#about" class="text-foreground hover:text-primary transition-colors duration-300 font-medium">About Us</a>
+                    <a href="#contact" class="text-foreground hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-full bg-muted hover:bg-accent transition-colors duration-300">
+                        <i id="theme-icon" class="fas fa-moon text-foreground"></i>
+                    </button>
+                    <button id="mobile-menu" class="md:hidden p-2 rounded-full bg-muted hover:bg-accent transition-colors duration-300">
+                        <i class="fas fa-bars text-foreground"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-nav" class="md:hidden hidden bg-card border-t border-border">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="#home" class="block text-foreground hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                <a href="#menu" class="block text-foreground hover:text-primary transition-colors duration-300 font-medium">Menu</a>
+                <a href="#booking" class="block text-foreground hover:text-primary transition-colors duration-300 font-medium">Book Table</a>
+                <a href="#about" class="block text-foreground hover:text-primary transition-colors duration-300 font-medium">About Us</a>
+                <a href="#contact" class="block text-foreground hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [animated hero with CTA] -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Coffee beans background with morning light -->
+        <div class="absolute inset-0 parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');">
+            <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        </div>
+        
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <div class="animate-fade-in">
+                <h1 class="text-6xl md:text-8xl font-serif font-bold mb-4">
+                    <span class="typewriter">Krishna Caffe</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 font-light animate-slide-up" style="animation-delay: 2s;">
+                    Where Every Sip Tells a Story
+                </p>
+                <p class="text-lg md:text-xl mb-12 max-w-2xl mx-auto animate-slide-up" style="animation-delay: 2.5s;">
+                    Experience the perfect blend of tradition and innovation in every cup. From dawn to dusk, we craft moments that matter.
+                </p>
+                <button data-event="click:scrollToBooking" class="bg-primary hover:bg-accent text-primary-foreground px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg animate-bounce-gentle" style="animation-delay: 3s;">
+                    Book Your Table
+                </button>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-gentle">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- Special Offers Section -->
+    <!-- @COMPONENT: SpecialOffers [animated promotional banners] -->
+    <section class="py-20 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">Special Offers</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Limited time deals crafted just for you</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <div class="bg-gradient-to-r from-primary to-accent rounded-lg p-8 text-primary-foreground hover-lift">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-percent text-3xl mr-4 animate-float"></i>
+                        <div>
+                            <h3 class="text-2xl font-bold">Weekend Special</h3>
+                            <p class="text-lg opacity-90">Every Saturday & Sunday</p>
+                        </div>
+                    </div>
+                    <p class="text-lg mb-4">Get 20% off on all signature coffees and pastries</p>
+                    <button class="bg-white text-primary px-6 py-2 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300">
+                        Claim Now
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-r from-accent to-primary rounded-lg p-8 text-primary-foreground hover-lift">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-gift text-3xl mr-4 animate-float" style="animation-delay: 1s;"></i>
+                        <div>
+                            <h3 class="text-2xl font-bold">Happy Hour</h3>
+                            <p class="text-lg opacity-90">3 PM - 6 PM Daily</p>
+                        </div>
+                    </div>
+                    <p class="text-lg mb-4">Buy 2 coffees, get 1 dessert absolutely free</p>
+                    <button class="bg-white text-primary px-6 py-2 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: SpecialOffers -->
+
+    <!-- Menu Section -->
+    <!-- @COMPONENT: MenuSection [interactive grid with hover effects] -->
+    <section id="menu" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">Our Menu</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Handcrafted beverages and artisanal treats made with love</p>
+            </div>
+
+            <!-- Menu Categories -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-muted rounded-full p-1">
+                    <button class="menu-tab active bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold transition-all duration-300" data-category="coffee">
+                        Coffee
+                    </button>
+                    <button class="menu-tab text-foreground px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:text-accent-foreground" data-category="snacks">
+                        Snacks
+                    </button>
+                    <button class="menu-tab text-foreground px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:text-accent-foreground" data-category="desserts">
+                        Desserts
+                    </button>
+                </div>
+            </div>
+
+            <!-- Coffee Menu -->
+            <div id="coffee-menu" class="menu-content grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Espresso with coffee beans -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Signature Espresso" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Signature Espresso</h3>
+                        <p class="text-muted-foreground mb-4">Rich, bold, and perfectly extracted from premium beans</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹120</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cappuccino with latte art -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Classic Cappuccino" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Classic Cappuccino</h3>
+                        <p class="text-muted-foreground mb-4">Creamy milk foam art on our signature espresso blend</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹150</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cold brew with ice -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Cold Brew Delight" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Cold Brew Delight</h3>
+                        <p class="text-muted-foreground mb-4">Smooth, refreshing cold brew steeped for 12 hours</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹180</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latte with beautiful foam -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Vanilla Latte" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Vanilla Latte</h3>
+                        <p class="text-muted-foreground mb-4">Smooth espresso with steamed milk and vanilla syrup</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹160</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mocha with chocolate -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Chocolate Mocha" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Chocolate Mocha</h3>
+                        <p class="text-muted-foreground mb-4">Rich chocolate meets perfect espresso harmony</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹170</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialty coffee -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Krishna Special" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Krishna Special</h3>
+                        <p class="text-muted-foreground mb-4">Our signature blend with cardamom and rose essence</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹200</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snacks Menu -->
+            <div id="snacks-menu" class="menu-content grid md:grid-cols-2 lg:grid-cols-3 gap-8 hidden">
+                <!-- Croissant -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://pixabay.com/get/gd8a79d849c52878ebbe7c8f07b80dd9f7b4c6123efc8d6becb859fbc7d25f069f4a6f268f0546e63c51c446e3e6e1cad34c61fc591f7a392631d97a1c0d7308e_1280.jpg" alt="Butter Croissant" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Butter Croissant</h3>
+                        <p class="text-muted-foreground mb-4">Flaky, buttery pastry baked fresh daily</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹80</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sandwich -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Grilled Sandwich" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Grilled Sandwich</h3>
+                        <p class="text-muted-foreground mb-4">Perfectly grilled with fresh vegetables and cheese</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹140</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Muffin -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Blueberry Muffin" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Blueberry Muffin</h3>
+                        <p class="text-muted-foreground mb-4">Moist muffin packed with fresh blueberries</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹90</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desserts Menu -->
+            <div id="desserts-menu" class="menu-content grid md:grid-cols-2 lg:grid-cols-3 gap-8 hidden">
+                <!-- Tiramisu -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Classic Tiramisu" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Classic Tiramisu</h3>
+                        <p class="text-muted-foreground mb-4">Coffee-soaked ladyfingers with mascarpone cream</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹220</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cheesecake -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="New York Cheesecake" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">New York Cheesecake</h3>
+                        <p class="text-muted-foreground mb-4">Rich and creamy with berry compote</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹180</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chocolate cake -->
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden hover-lift">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Chocolate Lava Cake" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-2">Chocolate Lava Cake</h3>
+                        <p class="text-muted-foreground mb-4">Warm chocolate cake with molten center</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">₹160</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full hover:bg-accent transition-colors duration-300">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: MenuSection -->
+
+    <!-- Table Booking Section -->
+    <!-- @COMPONENT: BookingSection [form with validation] -->
+    <section id="booking" class="py-20 bg-muted">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">Reserve Your Table</h2>
+                    <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Secure your perfect spot and let us create an unforgettable experience for you</p>
+                </div>
+
+                <div class="bg-card rounded-lg shadow-xl p-8 md:p-12">
+                    <form id="booking-form" class="space-y-6">
+                        <!-- @STATE: formData = { name: '', email: '', date: '', time: '', guests: '' } -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-foreground mb-2">Full Name *</label>
+                                <input type="text" id="name" name="name" required 
+                                       class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground transition-all duration-300"
+                                       placeholder="Enter your full name" data-bind="formData.name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-foreground mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground transition-all duration-300"
+                                       placeholder="your@email.com" data-bind="formData.email">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div>
+                                <label for="date" class="block text-sm font-semibold text-foreground mb-2">Date *</label>
+                                <input type="date" id="date" name="date" required
+                                       class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground transition-all duration-300"
+                                       data-bind="formData.date">
+                            </div>
+                            <div>
+                                <label for="time" class="block text-sm font-semibold text-foreground mb-2">Time *</label>
+                                <select id="time" name="time" required
+                                        class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground transition-all duration-300"
+                                        data-bind="formData.time">
+                                    <option value="">Select time</option>
+                                    <option value="08:00">8:00 AM</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                    <option value="17:00">5:00 PM</option>
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="guests" class="block text-sm font-semibold text-foreground mb-2">Number of Guests *</label>
+                                <select id="guests" name="guests" required
+                                        class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground transition-all duration-300"
+                                        data-bind="formData.guests">
+                                    <option value="">Select guests</option>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4 People</option>
+                                    <option value="5">5 People</option>
+                                    <option value="6">6 People</option>
+                                    <option value="7">7 People</option>
+                                    <option value="8">8 People</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="special-requests" class="block text-sm font-semibold text-foreground mb-2">Special Requests</label>
+                            <textarea id="special-requests" name="special-requests" rows="4"
+                                      class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground transition-all duration-300"
+                                      placeholder="Any special dietary requirements or occasion details..."></textarea>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="terms" name="terms" required
+                                   class="w-4 h-4 text-primary bg-background border border-input rounded focus:ring-ring">
+                            <label for="terms" class="text-sm text-foreground">
+                                I agree to the <a href="#" class="text-primary hover:underline">terms and conditions</a> and 
+                                <a href="#" class="text-primary hover:underline">privacy policy</a>
+                            </label>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" data-event="submit:handleBookingSubmit"
+                                    class="bg-primary hover:bg-accent text-primary-foreground px-12 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                                <i class="fas fa-calendar-check mr-2"></i>
+                                Reserve Table
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Booking confirmation message -->
+                <div id="booking-success" class="hidden mt-8 bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-lg text-center">
+                    <i class="fas fa-check-circle text-2xl mb-2"></i>
+                    <h3 class="text-lg font-semibold">Booking Confirmed!</h3>
+                    <p>We'll send you a confirmation email shortly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: BookingSection -->
+
+    <!-- About Us Section -->
+    <!-- @COMPONENT: AboutSection [scroll animations] -->
+    <section id="about" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="order-2 lg:order-1">
+                        <!-- Cozy cafe interior with warm lighting -->
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                             alt="Krishna Caffe interior ambiance" 
+                             class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                    <div class="order-1 lg:order-2 space-y-6">
+                        <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6">Our Story</h2>
+                        <p class="text-lg text-muted-foreground leading-relaxed">
+                            Founded in 2018, Krishna Caffe was born from a simple dream - to create a space where community, culture, and exceptional coffee converge. Named after the divine patron of love and joy, our cafe embodies the spirit of bringing people together over perfectly crafted beverages.
+                        </p>
+                        <p class="text-lg text-muted-foreground leading-relaxed">
+                            We source our beans directly from sustainable farms across India and beyond, ensuring every cup tells a story of quality, ethics, and passion. Our expert baristas are trained in the art of coffee craftsmanship, creating not just drinks, but experiences.
+                        </p>
+                        <div class="grid grid-cols-2 gap-8 mt-8">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">5000+</div>
+                                <div class="text-sm text-muted-foreground">Happy Customers</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">50+</div>
+                                <div class="text-sm text-muted-foreground">Coffee Varieties</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission & Values -->
+                <div class="mt-20 grid md:grid-cols-3 gap-8">
+                    <div class="text-center bg-card p-8 rounded-lg hover-lift">
+                        <i class="fas fa-heart text-4xl text-primary mb-4"></i>
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-4">Passion</h3>
+                        <p class="text-muted-foreground">Every cup is crafted with love and dedication to perfection</p>
+                    </div>
+                    <div class="text-center bg-card p-8 rounded-lg hover-lift">
+                        <i class="fas fa-leaf text-4xl text-primary mb-4"></i>
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-4">Sustainability</h3>
+                        <p class="text-muted-foreground">Committed to ethical sourcing and environmental responsibility</p>
+                    </div>
+                    <div class="text-center bg-card p-8 rounded-lg hover-lift">
+                        <i class="fas fa-users text-4xl text-primary mb-4"></i>
+                        <h3 class="text-xl font-serif font-bold text-foreground mb-4">Community</h3>
+                        <p class="text-muted-foreground">Building connections one conversation at a time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutSection -->
+
+    <!-- Customer Reviews Carousel -->
+    <!-- @COMPONENT: ReviewsCarousel [smooth transitions] -->
+    <section class="py-20 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Real experiences from real coffee lovers</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div id="reviews-carousel" class="relative overflow-hidden">
+                    <div class="flex transition-transform duration-500 ease-in-out" id="reviews-container">
+                        <!-- Review 1 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-card rounded-lg p-8 text-center shadow-lg">
+                                <div class="flex justify-center mb-4">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                </div>
+                                <p class="text-lg text-muted-foreground mb-6 italic leading-relaxed">
+                                    "Krishna Caffe has become my daily sanctuary. The atmosphere is perfect for both work and relaxation, and their signature blend is absolutely divine. The staff treats you like family!"
+                                </p>
+                                <div class="flex items-center justify-center">
+                                    <!-- Portrait of a smiling woman -->
+                                    <img src="https://pixabay.com/get/gcf532d264c40991983d52a0933c5304396f366c06c523248d53c9262002fd7b8e13a858c7a88d1a0a8a3189fce7a8e10b1f2b38fc814e1a1fc08b071b606121e_1280.jpg" 
+                                         alt="Priya Sharma customer testimonial" 
+                                         class="w-12 h-12 rounded-full mr-4">
+                                    <div>
+                                        <div class="font-semibold text-foreground">Priya Sharma</div>
+                                        <div class="text-sm text-muted-foreground">Regular Customer</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-card rounded-lg p-8 text-center shadow-lg">
+                                <div class="flex justify-center mb-4">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                </div>
+                                <p class="text-lg text-muted-foreground mb-6 italic leading-relaxed">
+                                    "The best coffee experience in the city! From the moment you walk in, you're greeted with the most amazing aroma. Their cold brew is phenomenal, and the pastries are fresh every day."
+                                </p>
+                                <div class="flex items-center justify-center">
+                                    <!-- Portrait of a professional man -->
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" 
+                                         alt="Raj Patel customer testimonial" 
+                                         class="w-12 h-12 rounded-full mr-4">
+                                    <div>
+                                        <div class="font-semibold text-foreground">Raj Patel</div>
+                                        <div class="text-sm text-muted-foreground">Business Professional</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-card rounded-lg p-8 text-center shadow-lg">
+                                <div class="flex justify-center mb-4">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                </div>
+                                <p class="text-lg text-muted-foreground mb-6 italic leading-relaxed">
+                                    "As a coffee connoisseur, I can confidently say Krishna Caffe serves some of the finest coffee I've ever tasted. The attention to detail in every aspect is remarkable. Highly recommended!"
+                                </p>
+                                <div class="flex items-center justify-center">
+                                    <!-- Portrait of a young woman -->
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" 
+                                         alt="Ananya Gupta customer testimonial" 
+                                         class="w-12 h-12 rounded-full mr-4">
+                                    <div>
+                                        <div class="font-semibold text-foreground">Ananya Gupta</div>
+                                        <div class="text-sm text-muted-foreground">Food Blogger</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carousel Navigation -->
+                    <button id="prev-review" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-primary text-primary-foreground p-3 rounded-full hover:bg-accent transition-colors duration-300">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-review" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-primary text-primary-foreground p-3 rounded-full hover:bg-accent transition-colors duration-300">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Carousel Indicators -->
+                <div class="flex justify-center mt-8 space-x-2">
+                    <button class="review-indicator w-3 h-3 rounded-full bg-primary"></button>
+                    <button class="review-indicator w-3 h-3 rounded-full bg-muted"></button>
+                    <button class="review-indicator w-3 h-3 rounded-full bg-muted"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ReviewsCarousel -->
+
+    <!-- Newsletter Section -->
+    <!-- @COMPONENT: NewsletterSection [email validation and animation] -->
+    <section class="py-20 bg-gradient-to-r from-primary to-accent">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center text-primary-foreground">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">Stay Connected</h2>
+                <p class="text-xl mb-8 opacity-90">Subscribe to our newsletter for exclusive offers, new menu items, and coffee tips</p>
+                
+                <form id="newsletter-form" class="max-w-md mx-auto">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="email" id="newsletter-email" required
+                               class="flex-1 px-6 py-4 rounded-full border-0 bg-white text-gray-900 placeholder-gray-500 focus:ring-4 focus:ring-white focus:ring-opacity-30 transition-all duration-300"
+                               placeholder="Enter your email address">
+                        <button type="submit" data-event="submit:handleNewsletterSubmit"
+                                class="bg-white text-primary px-8 py-4 rounded-full font-semibold hover:bg-opacity-90 hover:scale-105 transition-all duration-300">
+                            Subscribe
+                        </button>
+                    </div>
+                </form>
+
+                <div id="newsletter-success" class="hidden mt-4 text-white bg-green-600 bg-opacity-20 rounded-lg p-4">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Thank you for subscribing! You'll receive our latest updates soon.
+                </div>
+
+                <p class="text-sm mt-6 opacity-75">
+                    We respect your privacy. Unsubscribe at any time.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: NewsletterSection -->
+
+    <!-- Contact Section -->
+    <!-- @COMPONENT: ContactSection [embedded map and contact info] -->
+    <section id="contact" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">Visit Us</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Find us in the heart of the city, where great coffee and warm hospitality await</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="bg-card p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-serif font-bold text-foreground mb-6">Get in Touch</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-map-marker-alt text-primary text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-foreground mb-1">Address</h4>
+                                    <p class="text-muted-foreground">123 Coffee Street, Downtown District<br>Mumbai, Maharashtra 400001</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-phone text-primary text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-foreground mb-1">Phone</h4>
+                                    <p class="text-muted-foreground">+91 98765 43210</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-envelope text-primary text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-foreground mb-1">Email</h4>
+                                    <p class="text-muted-foreground">hello@krishnacaffe.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-clock text-primary text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-foreground mb-1">Opening Hours</h4>
+                                    <p class="text-muted-foreground">
+                                        Monday - Friday: 7:00 AM - 10:00 PM<br>
+                                        Saturday - Sunday: 8:00 AM - 11:00 PM
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-border">
+                            <h4 class="font-semibold text-foreground mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-primary text-primary-foreground p-3 rounded-full hover:bg-accent transition-colors duration-300">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="bg-primary text-primary-foreground p-3 rounded-full hover:bg-accent transition-colors duration-300">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="bg-primary text-primary-foreground p-3 rounded-full hover:bg-accent transition-colors duration-300">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="bg-primary text-primary-foreground p-3 rounded-full hover:bg-accent transition-colors duration-300">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-card rounded-lg shadow-lg overflow-hidden">
+                    <div class="h-96 bg-muted flex items-center justify-center">
+                        <!-- @FUNCTIONALITY: Embed Google Maps with Krishna Caffe location -->
+                        <div class="text-center text-muted-foreground">
+                            <i class="fas fa-map-marked-alt text-4xl mb-4"></i>
+                            <p class="text-lg font-semibold">Interactive Map</p>
+                            <p class="text-sm">Google Maps integration will be implemented here</p>
+                            <p class="text-xs mt-2">Location: 123 Coffee Street, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ContactSection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [site links and branding] -->
+    <footer class="bg-primary text-primary-foreground py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-coffee text-3xl"></i>
+                        <span class="text-3xl font-serif font-bold">Krishna Caffe</span>
+                    </div>
+                    <p class="text-lg opacity-90 mb-6 max-w-md">
+                        Creating memorable coffee experiences since 2018. Where tradition meets innovation, one cup at a time.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-white bg-opacity-20 p-3 rounded-full hover:bg-opacity-30 transition-all duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-white bg-opacity-20 p-3 rounded-full hover:bg-opacity-30 transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-white bg-opacity-20 p-3 rounded-full hover:bg-opacity-30 transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-white bg-opacity-20 p-3 rounded-full hover:bg-opacity-30 transition-all duration-300">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="opacity-90 hover:opacity-100 transition-opacity duration-300">Home</a></li>
+                        <li><a href="#menu" class="opacity-90 hover:opacity-100 transition-opacity duration-300">Menu</a></li>
+                        <li><a href="#booking" class="opacity-90 hover:opacity-100 transition-opacity duration-300">Book Table</a></li>
+                        <li><a href="#about" class="opacity-90 hover:opacity-100 transition-opacity duration-300">About Us</a></li>
+                        <li><a href="#contact" class="opacity-90 hover:opacity-100 transition-opacity duration-300">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-3 text-sm opacity-90">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            123 Coffee Street, Mumbai
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3"></i>
+                            +91 98765 43210
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            hello@krishnacaffe.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white border-opacity-20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm opacity-90">&copy; 2024 Krishna Caffe. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-sm opacity-90 hover:opacity-100 transition-opacity duration-300">Privacy Policy</a>
+                    <a href="#" class="text-sm opacity-90 hover:opacity-100 transition-opacity duration-300">Terms of Service</a>
+                    <a href="#" class="text-sm opacity-90 hover:opacity-100 transition-opacity duration-300">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="fixed bottom-8 right-8 bg-primary text-primary-foreground p-4 rounded-full shadow-lg hover:bg-accent transition-all duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Theme Toggle Functionality
+        (function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const body = document.body;
+
+            function toggleTheme() {
+                const currentTheme = body.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                body.setAttribute('data-theme', newTheme);
+                themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+                
+                // Save preference
+                localStorage.setItem('theme', newTheme);
+            }
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            body.setAttribute('data-theme', savedTheme);
+            themeIcon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+
+            themeToggle.addEventListener('click', toggleTheme);
+        })();
+
+        // Mobile Menu Toggle
+        (function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu');
+            const mobileNav = document.getElementById('mobile-nav');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileNav.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking on links
+            const mobileLinks = mobileNav.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.add('hidden');
+                });
+            });
+        })();
+
+        // Smooth Scrolling for Navigation Links
+        (function() {
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 80; // Account for fixed nav
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        })();
+
+        // Menu Category Switching
+        (function() {
+            const menuTabs = document.querySelectorAll('.menu-tab');
+            const menuContents = document.querySelectorAll('.menu-content');
+
+            menuTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+
+                    // Update active tab
+                    menuTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-primary', 'text-primary-foreground');
+                        t.classList.add('text-foreground');
+                    });
+                    this.classList.add('active', 'bg-primary', 'text-primary-foreground');
+                    this.classList.remove('text-foreground');
+
+                    // Show corresponding menu
+                    menuContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    document.getElementById(category + '-menu').classList.remove('hidden');
+                });
+            });
+        })();
+
+        // Booking Form Handling
+        (function() {
+            const bookingForm = document.getElementById('booking-form');
+            const successMessage = document.getElementById('booking-success');
+
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // TODO: Implement actual form submission logic
+                // Collect form data
+                const formData = new FormData(this);
+                const bookingData = {};
+                for (let [key, value] of formData.entries()) {
+                    bookingData[key] = value;
+                }
+
+                // Show success message
+                successMessage.classList.remove('hidden');
+                this.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 5000);
+
+                console.log('Booking submitted:', bookingData);
+            });
+        })();
+
+        // Newsletter Form Handling
+        (function() {
+            const newsletterForm = document.getElementById('newsletter-form');
+            const successMessage = document.getElementById('newsletter-success');
+
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('newsletter-email').value;
+                
+                // TODO: Implement actual newsletter subscription logic
+                console.log('Newsletter subscription:', email);
+
+                // Show success message
+                successMessage.classList.remove('hidden');
+                this.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 5000);
+            });
+        })();
+
+        // Reviews Carousel
+        (function() {
+            const container = document.getElementById('reviews-container');
+            const prevBtn = document.getElementById('prev-review');
+            const nextBtn = document.getElementById('next-review');
+            const indicators = document.querySelectorAll('.review-indicator');
+            
+            let currentSlide = 0;
+            const totalSlides = 3;
+
+            function updateCarousel() {
+                const translateX = -currentSlide * 100;
+                container.style.transform = `translateX(${translateX}%)`;
+                
+                // Update indicators
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.remove('bg-muted');
+                        indicator.classList.add('bg-primary');
+                    } else {
+                        indicator.classList.remove('bg-primary');
+                        indicator.classList.add('bg-muted');
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }
+
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            }
+
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            // Auto-play carousel
+            setInterval(nextSlide, 5000);
+
+            // Indicator click handlers
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateCarousel();
+                });
+            });
+        })();
+
+        // Scroll to Top Button
+        (function() {
+            const scrollTopBtn = document.getElementById('scroll-to-top');
+
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.remove('opacity-0', 'invisible');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'invisible');
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        })();
+
+        // Scroll Animations
+        (function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            const animateElements = document.querySelectorAll('.hover-lift, .bg-card');
+            animateElements.forEach(el => observer.observe(el));
+        })();
+
+        // Set minimum date for booking to today
+        (function() {
+            const dateInput = document.getElementById('date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        })();
+    </script>
+</body>
+</html>
